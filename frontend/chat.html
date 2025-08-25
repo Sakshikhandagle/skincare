@@ -1,0 +1,21 @@
+<div class="chat-container">
+  <textarea id="userQuestion" placeholder="Ask about skin problems..."></textarea>
+  <button id="btnAsk">Ask</button>
+  <div id="chatResponse"></div>
+</div>
+
+<script>
+document.getElementById("btnAsk").addEventListener("click", async () => {
+  const question = document.getElementById("userQuestion").value.trim();
+  if(!question) return alert("Type a question");
+
+  const res = await fetch("http://localhost:5000/api/chatbot/ask", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ question })
+  });
+
+  const data = await res.json();
+  document.getElementById("chatResponse").innerText = data.answer || data.error;
+});
+</script>

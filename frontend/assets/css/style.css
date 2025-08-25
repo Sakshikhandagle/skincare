@@ -1,0 +1,117 @@
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #e3f2fd, #fce4ec);
+    min-height: 100vh;
+}
+
+/* Navbar */
+.nav {
+    background: rgba(255, 255, 255, 0.5);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.nav .brand {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #333;
+}
+.nav .brand span {
+    color: #e91e63;
+}
+
+.nav a {
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: 500;
+    color: #333;
+    padding: 8px 15px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.nav a:hover {
+    background: rgba(233, 30, 99, 0.1);
+    color: #e91e63;
+}
+
+.nav .active {
+    background: #e91e63;
+    color: white;
+}
+
+/* Card */
+.card {
+    background: rgba(255, 255, 255, 0.8);
+    max-width: 500px;
+    margin: 60px auto;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    backdrop-filter: blur(12px);
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+.card h2 {
+    margin-bottom: 10px;
+    color: #333;
+}
+.subtitle {
+    color: #555;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+/* File Upload */
+.file-label {
+    display: inline-block;
+    background: #e91e63;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+.file-label:hover {
+    background: #d81b60;
+}
+
+/* Button */
+.btn {
+    display: inline-block;
+    background: #2196f3;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+.btn:hover {
+    background: #1976d2;
+}
+
+/* Preview */
+#preview {
+    margin-top: 20px;
+}
+#preview img {
+    max-width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

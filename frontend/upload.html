@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Upload | Snehdip SkinCare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+    body {
+  background: url("assets/images/upload.jpeg") no-repeat center center/cover;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column; /* add this */
+  justify-content: flex-start; /* default, ensures content stacks from top */
+  align-items: center;
+}
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: -1;
+    }
+
+    /* ✅ Navbar (same as login & index) */
+    header.nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(15, 15, 15, 0.6);
+      backdrop-filter: blur(15px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 40px;
+      z-index: 1000;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    header.nav .brand {
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+
+    header.nav .brand span {
+      background: linear-gradient(45deg, #42a5f5, #ff4081);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header.nav nav a {
+      margin: 0 12px;
+      text-decoration: none;
+      color: #f5f5f5;
+      font-weight: 500;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      padding: 8px 14px;
+      border-radius: 25px;
+    }
+
+    header.nav nav a:hover,
+    header.nav nav a.active {
+      background: linear-gradient(135deg, #42a5f5, #ff4081);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ✅ Upload Card (same design as login card) */
+    .upload-card {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 50px;
+  border-radius: 25px;
+  backdrop-filter: blur(25px);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+  max-width: 700px;
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  text-align: center;
+  margin-top: 120px;
+  animation: fadeInUp 1s ease-out;
+  flex: 1; /* add this */
+}
+
+    .upload-card h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .upload-card .subtitle {
+      font-size: 1.1rem;
+      color: #e0e0e0;
+      margin-bottom: 25px;
+    }
+
+    /* File upload */
+    .file-label {
+      display: inline-block;
+      padding: 14px 25px;
+      border: 2px dashed #42a5f5;
+      border-radius: 15px;
+      color: #fff;
+      cursor: pointer;
+      margin-bottom: 25px;
+      transition: 0.3s ease;
+    }
+
+    .file-label:hover {
+      background: rgba(66, 165, 245, 0.2);
+      border-color: #ff4081;
+    }
+
+    /* ✅ Button (same as login) */
+    .btn {
+      display: inline-block;
+      padding: 14px 35px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: white;
+      background: linear-gradient(135deg, #42a5f5, #ff4081);
+      border-radius: 12px;
+      text-decoration: none;
+      transition: all 0.35s ease;
+      box-shadow: 0 6px 20px rgba(66, 165, 245, 0.6);
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 10px 30px rgba(255, 64, 129, 0.6);
+    }
+
+    #preview {margin-top: 20px;color: #fff;}
+    #preview img {max-width: 100%;border-radius: 15px;margin-top: 15px;}
+
+    /* ✅ Animation */
+    @keyframes fadeInUp {
+      from {transform: translateY(40px);opacity: 0;}
+      to {transform: translateY(0);opacity: 1;}
+    }
+
+   footer {
+  text-align: center;
+  padding: 25px;
+  background: rgba(10, 10, 15, 0.85);
+  color: #bdbdbd;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+footer span {
+  background: linear-gradient(45deg, #00f2fe, #4facfe, #ff6ec4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 600;
+}
+
+
+
+    @media(max-width:768px){
+      .upload-card {padding:35px 20px;max-width:95%;}
+      .upload-card h2 {font-size:26px;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="nav">
+    <div class="brand">Snehdip <span>SkinCare</span></div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="register.html">Register</a>
+       <a href="login.html">Login</a>
+      <a href="upload.html" class="active">Upload</a>
+      <a href="hospitals.html">Hospital</a>
+      <a href="contact.html" class="active">Contact Doctor</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <!-- Upload Card -->
+  <div class="upload-card">
+    <h2>📤 Upload Your Image</h2>
+    <p class="subtitle">Get instant AI-powered skin analysis</p>
+
+    <label class="file-label" for="file">
+      <input id="file" type="file" accept="image/*" hidden>
+      <span>Choose Image</span>
+    </label>
+
+    <br>
+    <button id="btnPredict" class="btn">🔍 Predict</button>
+    <div id="preview"></div>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById('file');
+    const preview = document.getElementById('preview');
+    const btnPredict = document.getElementById('btnPredict');
+    const resultDiv = document.getElementById('result');
+
+    fileInput.addEventListener('change', () => {
+      preview.innerHTML = '';
+      resultDiv.innerHTML = '';
+      const file = fileInput.files[0];
+      if (file) {
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        preview.appendChild(img);
+      }
+    });
+
+    btnPredict.addEventListener('click', async () => {
+      const file = fileInput.files[0];
+      if (!file) {
+        alert("⚠️ Please select an image first!");
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("file", file);
+
+      resultDiv.innerHTML = "<p style='color:#fff'>⏳ Predicting...</p>";
+
+      try {
+        const res = await fetch("http://127.0.0.1:5000/api/predict", {
+          method: "POST",
+          body: formData
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          resultDiv.innerHTML = `
+            <h3 style="color:#fff; margin-top:20px;">✅ Prediction Result</h3>
+            <p style="color:#fff;"><strong>Disease Name:</strong> ${data.disease}</p>
+            <p style="color:#fff;"><strong>Confidence:</strong> ${(data.confidence * 100).toFixed(2)}%</p>
+            <p style="color:#fff;"><strong>Risk Level:</strong> ${data.risk_level}</p>
+            <p style="color:#fff;"><strong>Reason:</strong> ${data.reason || "Information not available"}</p>
+            <p style="color:#fff;"><strong>Symptoms:</strong> ${data.symptoms || "Not specified"}</p>
+            <p style="color:#fff;"><strong>Prevention:</strong> ${data.remedies || "Consult a dermatologist."}</p>
+          `;
+        } else {
+          resultDiv.innerHTML = `<p style="color:red;">❌ Error: ${data.error}</p>`;
+        }
+      } catch (err) {
+        resultDiv.innerHTML = `<p style="color:red;">⚠️ Server error: ${err.message}</p>`;
+      }
+    });
+  </script>
+  <footer>
+  © 2025 <span>Snehdip SkinCare</span>. All rights reserved.
+</footer>
+
+</body>
+</html>
